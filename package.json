@@ -1,0 +1,25 @@
+{
+  "name": "@apodictum/look",
+  "private": true,
+  "description": "The look shared by Apodictum's apps and Program Clerk",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apodictum/look.git"
+  },
+  "scripts": {
+    "test": "tape6 --flags FO",
+    "lint": "prettier --check .",
+    "lint:fix": "prettier --write ."
+  },
+  "tape6": {
+    "tests": [
+      "/tests/test-*.js"
+    ]
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "tape-six": "^1.18.1"
+  }
+}

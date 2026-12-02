@@ -1,0 +1,56 @@
+/* The sample page's own layout. */
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+nav,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+:root[data-heading='sans'] {
+  --font-heading: var(--font-sans);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+  font: 13px/1.5 var(--font-mono);
+}
+
+.swatches li::before {
+  content: '';
+  display: block;
+  height: 3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--swatch);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.warning {
+  color: var(--warn);
+}
+
+.passed {
+  color: var(--ok);
+}

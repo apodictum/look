@@ -1,0 +1,198 @@
+/* The look of plain elements, on tokens.css. Everything sits in a layer, so a rule a project writes
+   outside a layer wins whatever its selector. */
+@layer look.base, look.components;
+
+@layer look.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* An author's display rule beats the browser's `[hidden] {display: none}`; an important layered
+     declaration beats an unlayered one too. */
+  [hidden] {
+    display: none !important;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 var(--font-sans);
+  }
+
+  :where(h1, h2, h3) {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+  }
+
+  :where(a) {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  :where(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* A menu's link draws its underline in under the pointer. */
+  :where(nav a) {
+    padding-bottom: 2px;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    text-decoration: none;
+    transition: background-size 200ms ease;
+  }
+
+  :where(nav a:hover, nav a:focus-visible) {
+    background-size: 100% 1px;
+  }
+
+  /* A button is the quiet kind; the default button of a form that collects something and a
+     current page are filled, while a form of buttons alone is a group of actions. A kind sets the
+     three colors, and hover derives from them. */
+  :where(button, .button) {
+    --button-fill: transparent;
+    --button-ink: var(--accent);
+    --button-edge: var(--accent);
+    --button-hover: color-mix(in srgb, var(--button-edge) 12%, transparent);
+    display: inline-block;
+    padding: 0.5em 1em;
+    border: 1px solid var(--button-edge);
+    border-radius: var(--radius);
+    background: var(--button-fill);
+    color: var(--button-ink);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  :where(
+    form:has(input:not([type='hidden']), select, textarea) button:default,
+    button[aria-current]
+  ) {
+    --button-fill: var(--accent);
+    --button-ink: var(--on-accent);
+    --button-hover: color-mix(in srgb, var(--accent) 85%, var(--text));
+  }
+
+  :where(button, .button):where(:hover, :active):where(:not(:disabled)) {
+    background: var(--button-hover);
+  }
+
+  :where(button:disabled) {
+    cursor: default;
+  }
+
+  /* A control a running action disabled dims after a short wait, so a quick answer shows no
+     flash, and comes back at once. */
+  :where(button:disabled:not([aria-current]), input:disabled, select:disabled, textarea:disabled) {
+    opacity: 0.5;
+    transition: opacity 0.4s ease-in 0.1s;
+  }
+
+  /* A fieldset groups a form's controls to disable them at once; it draws nothing of its own. */
+  :where(fieldset) {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  :where(input:not([type='checkbox'], [type='radio']), select, textarea) {
+    padding: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+
+  :where(input:user-invalid, select:user-invalid, textarea:user-invalid) {
+    border-color: var(--danger);
+  }
+
+  :where(input[type='checkbox'], input[type='radio']) {
+    accent-color: var(--accent);
+  }
+
+  /* A table is framed, its header row filled and its rows ruled; the clip rounds the cells'
+     fills to the frame's corners, an empty body included. */
+  :where(table) {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-spacing: 0;
+    border-radius: var(--radius);
+    clip-path: inset(0 round var(--radius));
+  }
+
+  :where(th, td) {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  :where(thead th) {
+    background: var(--surface-2);
+  }
+
+  :where(tbody tr:last-child > *, table:not(:has(tbody tr)) thead tr > *) {
+    border-bottom: 0;
+  }
+
+  :where(tbody tr) {
+    transition: background-color 150ms ease;
+  }
+
+  /* Nothing moves, and a wait before a change is kept. */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0s !important;
+    }
+  }
+}
+
+@layer look.components {
+  /* A group of related parts on a fill a step from the page. */
+  .panel {
+    margin: var(--space-5) 0;
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    /* A table wider than a phone scrolls in its panel; the page doesn't. */
+    overflow-x: auto;
+  }
+
+  .panel > :first-child {
+    margin-top: 0;
+  }
+
+  .panel > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* The main action of a group that isn't a form's submit, which no element or attribute names. */
+  .primary {
+    --button-fill: var(--accent);
+    --button-ink: var(--on-accent);
+    --button-hover: color-mix(in srgb, var(--accent) 85%, var(--text));
+  }
+
+  /* A destructive action, which no element or attribute names. */
+  .danger {
+    --button-fill: transparent;
+    --button-ink: var(--danger);
+    --button-edge: var(--danger);
+    --button-hover: color-mix(in srgb, var(--danger) 12%, transparent);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+}

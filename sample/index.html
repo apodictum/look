@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Look: the sample page</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/look.css" />
+    <link rel="stylesheet" href="./sample.css" />
+    <script type="module" src="./sample.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Look</h1>
+        <nav aria-label="Sections">
+          <a href="#colors">Colors</a>
+          <a href="#buttons">Buttons</a>
+          <a href="#form">Form</a>
+          <a href="#tables">Tables</a>
+        </nav>
+        <div class="row">
+          <button type="button" data-theme="system">System</button>
+          <button type="button" data-theme="light">Light</button>
+          <button type="button" data-theme="dark">Dark</button>
+        </div>
+        <div class="row">
+          <button type="button" data-heading="serif">Serif headings</button>
+          <button type="button" data-heading="sans">Sans headings</button>
+        </div>
+      </header>
+
+      <section id="colors" class="panel">
+        <h2>Colors</h2>
+        <p>
+          Text, <a href="#colors">a link</a>, <span class="muted">muted text</span>,
+          <span class="error">an error</span>, <span class="warning">a warning</span>, and
+          <span class="passed">a passed check</span>.
+        </p>
+        <ul class="swatches">
+          <li>--bg</li>
+          <li>--surface</li>
+          <li>--surface-2</li>
+          <li>--border</li>
+          <li>--text</li>
+          <li>--muted</li>
+          <li>--accent</li>
+          <li>--on-accent</li>
+          <li>--accent-soft</li>
+          <li>--danger</li>
+          <li>--warn</li>
+          <li>--ok</li>
+        </ul>
+      </section>
+
+      <section id="buttons" class="panel">
+        <h2>Buttons</h2>
+        <div class="row">
+          <button type="button" class="primary">The main action</button>
+          <button type="button">A button</button>
+          <button type="button" disabled>A disabled button</button>
+          <button type="button" class="danger">Delete</button>
+          <a class="button" href="#buttons">A link drawn as a button</a>
+        </div>
+      </section>
+
+      <section id="form" class="panel">
+        <h2>Form</h2>
+        <form class="row">
+          <label>Name <input name="name" value="Example Labs" required /></label>
+          <label>Email <input type="email" name="email" placeholder="name@example.com" /></label>
+          <label>
+            Plan
+            <select name="plan">
+              <option>Trial</option>
+              <option>Team</option>
+            </select>
+          </label>
+          <label><input type="checkbox" name="copy" checked /> Send a copy</label>
+          <button>Save</button>
+        </form>
+      </section>
+
+      <section id="tables" class="panel">
+        <h2>Tables</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Status</th>
+              <th>Expires</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>laptop</td>
+              <td><span class="passed">active</span></td>
+              <td>2027-01-31</td>
+              <td><button type="button" class="danger">Recall</button></td>
+            </tr>
+            <tr>
+              <td>build server</td>
+              <td><span class="warning">expiring</span></td>
+              <td>2026-12-09</td>
+              <td><button type="button" class="danger">Recall</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>An empty table</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Who</th>
+              <th>What</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

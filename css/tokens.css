@@ -1,0 +1,45 @@
+/* The look's colors, fonts, corners, and spaces. A color is a light-dark() pair: the system's theme
+   picks one, and `data-theme` on the root element forces it. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#fafaf8, #0f1012);
+  --surface: light-dark(#ffffff, #16171a);
+  --surface-2: light-dark(#f2f1ed, #1e1f23);
+  --border: light-dark(#e3e1db, #2c2e33);
+  --text: light-dark(#1b1b18, #ececea);
+  --muted: light-dark(#5c5b55, #a4a39d);
+  --accent: light-dark(#0b6b63, #45c6b4);
+  --on-accent: light-dark(#ffffff, #07211e);
+  --accent-soft: light-dark(#e2f1ee, #12302c);
+  /* The darkest red that reads as text on --bg and --surface in the dark theme. */
+  --danger: light-dark(#b42318, #e5484d);
+  --warn: light-dark(#a05200, #d39230);
+  --ok: light-dark(#187634, #58c47b);
+
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-heading: var(--font-serif);
+
+  --radius: 6px;
+  --radius-card: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --page: 1120px;
+  --measure: 72ch;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
