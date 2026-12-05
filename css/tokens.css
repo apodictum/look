@@ -12,6 +12,12 @@
   --accent: light-dark(#0b6b63, #45c6b4);
   --on-accent: light-dark(#ffffff, #07211e);
   --accent-soft: light-dark(#e2f1ee, #12302c);
+  /* A surface over the page (a menu, a popover, a tip), its highlighted item, its edge, and its
+     shadow. A shadow doesn't show on a dark page, so there the surface is lighter instead. */
+  --surface-raised: light-dark(#ffffff, #25272c);
+  --surface-raised-2: light-dark(#f2f1ed, #33363c);
+  --border-raised: light-dark(#e3e1db, #3d4047);
+  --shadow-raised: light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55));
   /* The darkest red that reads as text on --bg and --surface in the dark theme. */
   --danger: light-dark(#b42318, #e5484d);
   --warn: light-dark(#a05200, #d39230);

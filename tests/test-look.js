@@ -28,7 +28,14 @@ const contrast = (a, b) => {
   return (high + 0.05) / (low + 0.05);
 };
 
-const FILLS = ['--bg', '--surface', '--surface-2', '--accent-soft'];
+const FILLS = [
+  '--bg',
+  '--surface',
+  '--surface-2',
+  '--accent-soft',
+  '--surface-raised',
+  '--surface-raised-2'
+];
 const READS = [
   ...['--text', '--muted', '--accent', '--warn', '--ok'].map(ink => [ink, FILLS]),
   // The dark theme's red is as dark as --bg and --surface allow.
@@ -43,6 +50,21 @@ test('text reads at 4.5:1 or more on each fill it is meant for, in both themes',
         const ratio = contrast(colors.get(ink)[theme], colors.get(fill)[theme]);
         t.ok(ratio >= 4.5, `${theme}: ${ink} on ${fill}, ${ratio.toFixed(2)}`);
       }
+});
+
+test('a surface over the page stands apart from the fills under it, and its highlighted item from it', t => {
+  // A shadow doesn't show on a dark page, so there a raised surface is lighter than what it covers.
+  for (const fill of ['--bg', '--surface', '--surface-2']) {
+    const [raised, under] = [colors.get('--surface-raised').dark, colors.get(fill).dark];
+    t.ok(luminance(raised) > luminance(under), `dark: --surface-raised over ${fill}`);
+  }
+  for (const theme of ['light', 'dark']) {
+    const ratio = contrast(
+      colors.get('--surface-raised-2')[theme],
+      colors.get('--surface-raised')[theme]
+    );
+    t.ok(ratio >= 1.1, `${theme}: --surface-raised-2 on --surface-raised, ${ratio.toFixed(2)}`);
+  }
 });
 
 test('a red frame shows at 3:1 or more on every fill', t => {
