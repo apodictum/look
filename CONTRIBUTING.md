@@ -17,8 +17,8 @@ request: a typo, a broken link, or a bug fix of a few lines.
 
 - **The project's purpose.** Look is the appearance of Apodictum's apps and Program Clerk. A change
   that serves another site belongs in a fork that you maintain yourself.
-- **Two users.** A part joins Look when a second project needs it. Until then it stays in the
-  project that has it.
+- **Generic parts.** A part any of Apodictum's sites could use belongs in Look, its behavior apart
+  from its styling. A part tied to one product stays in that product.
 - **One concern per pull request.** A pull request that mixes several changes goes back to its
   author to be split.
 

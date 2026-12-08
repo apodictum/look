@@ -8,7 +8,11 @@ carries the development tools alone.
 
 ## Critical rules
 
-- **A part joins when a second project needs it.** A style one project uses stays in that project.
+- **A generic part goes to Look.** A part any of Apodictum's sites could use (a style, a component,
+  a script, a font, an image, a template, a utility) lives here; a part tied to one product's
+  content, routes, or files stays in that product. Look ships generic styling and components whose
+  behavior every site shares, kept apart: a site modifies or replaces the styling to look its own,
+  and customizes behavior less often.
 - **Plain elements carry the look.** Style an element and its states (`:hover`, `:focus-visible`,
   `:disabled`, `:user-invalid`, `[aria-current]`) before adding a class. A class is for what HTML
   can't tell apart, and each one is a row of the README's table, which a test compares.
