@@ -10,16 +10,31 @@
   },
   "scripts": {
     "test": "tape6 --flags FO",
+    "test:browser": "tape6-playwright --start-server --flags FO",
+    "test:browser:all": "tape6-playwright --start-server --browsers all --flags FO",
     "lint": "prettier --check .",
     "lint:fix": "prettier --write ."
   },
   "tape6": {
-    "tests": [
+    "cli": [
       "/tests/test-*.js"
-    ]
+    ],
+    "browser": [
+      "/tests/web/test-*.js"
+    ],
+    "importmap": {
+      "imports": {
+        "tape-six": "/node_modules/tape-six/index.js",
+        "tape-six/": "/node_modules/tape-six/src/"
+      }
+    }
   },
   "devDependencies": {
     "prettier": "^3.10.1",
-    "tape-six": "^1.18.1"
+    "tape-six": "^1.18.1",
+    "tape-six-playwright": "^1.2.2"
+  },
+  "allowScripts": {
+    "tape-six-playwright": true
   }
 }

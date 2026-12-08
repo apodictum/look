@@ -1,36 +1,37 @@
+import '../js/theme-switch.js';
+
 const root = document.documentElement;
-
-const press = (group, value) => {
-  for (const button of document.querySelectorAll(`[data-${group}]`))
-    button.toggleAttribute('aria-current', button.dataset[group] === value);
-};
-
-const choose = {
-  theme: value => {
-    if (value === 'system') root.removeAttribute('data-theme');
-    else root.setAttribute('data-theme', value);
-  },
-  heading: value => root.setAttribute('data-heading', value)
-};
-
 const params = new URLSearchParams(location.search);
-for (const [group, first] of [
-  ['theme', 'system'],
-  ['heading', 'serif']
-]) {
-  const value = params.get(group) ?? first;
-  choose[group](value);
-  press(group, value);
-}
+
+const keep = (name, value, first) => {
+  if (value === first) params.delete(name);
+  else params.set(name, value);
+  history.replaceState(null, '', params.size > 0 ? `?${params}` : location.pathname);
+};
+
+const themeSwitch = document.querySelector('look-theme-switch');
+const theme = params.get('theme');
+if (theme) themeSwitch.select(theme);
+themeSwitch.addEventListener('change', event => keep('theme', event.detail.value, 'auto'));
+
+const showHeading = value => {
+  root.setAttribute('data-heading', value);
+  for (const button of document.querySelectorAll('[data-heading]'))
+    button.toggleAttribute('aria-current', button.dataset.heading === value);
+};
+showHeading(params.get('heading') ?? 'serif');
 
 document.addEventListener('click', event => {
-  const button = event.target.closest('button[data-theme], button[data-heading]');
-  if (!button) return;
-  const [[group, value]] = Object.entries(button.dataset);
-  choose[group](value);
-  press(group, value);
-  params.set(group, value);
-  history.replaceState(null, '', `?${params}`);
+  const heading = event.target.closest('button[data-heading]');
+  if (heading) {
+    showHeading(heading.dataset.heading);
+    keep('heading', heading.dataset.heading, 'serif');
+    return;
+  }
+  const io = event.target.closest('button[data-io-for]');
+  if (!io) return;
+  root.setAttribute('data-io', '');
+  setTimeout(() => root.removeAttribute('data-io'), Number(io.dataset.ioFor));
 });
 
 for (const item of document.querySelectorAll('.swatches li'))

@@ -2,9 +2,12 @@
 
 ## Project identity
 
-Two stylesheets, `css/tokens.css` and `css/look.css`, that Apodictum's apps and Program Clerk's UI
-load from a git submodule. They are plain CSS, served as they stand. The package is private: npm
-carries the development tools alone.
+The parts that Apodictum's apps and Program Clerk's UI load from a git submodule: two stylesheets,
+`css/tokens.css` and `css/look.css`; the theme switch, `js/theme-early.js` (a classic script for the
+head), `js/theme-switch.js` (`<look-theme-switch>`), and its markup, `templates/theme-switch.html`;
+and the page assembler, `js/assemble-page.js` with its types, which runs at build time. Every file
+is served or imported as it stands, with no build step. The package is private: npm carries the
+development tools alone.
 
 ## Critical rules
 
@@ -23,8 +26,9 @@ carries the development tools alone.
   `tests/test-look.js` with each fill it is read on: 4.5:1 for text, 3:1 for a frame.
 - **Each sheet is whole:** it holds no `@import`, `url()`, or font. The projects' content security
   policies refuse other hosts, and Program Clerk's refuses `data:` images.
-- **A renamed or removed token or class breaks every project.** Check both users first,
-  `apodictum/web` and `apodictum/pc`, and say in the report which of their files change.
+- **A renamed or removed token, class, element, script, or template breaks every project.** Check
+  both users first, `apodictum/web` and `apodictum/pc`, and say in the report which of their files
+  change.
 - **The repository is public.** Keep decision numbers, hosts, and internal plans out of its files
   and its commit messages.
 
@@ -38,9 +42,12 @@ carries the development tools alone.
 
 ## Verification commands
 
-- `npm test` — the contrast of every pair of colors, the layers, the classes, and that the sheets
-  load nothing.
+- `npm test` — the contrast of every pair of colors, the layers, the classes, that the sheets load
+  nothing, the assembler, and that the sample carries the switch's template.
+- `npm run test:browser` / `npm run test:browser:all` — the scripts' tests (`tests/web/`) in
+  headless Chromium / in Chromium, Firefox, and Playwright's WebKit. Run the second before a script
+  change is handed over.
 - `npm run lint` / `npm run lint:fix` — Prettier check / write.
 - `sample/index.html`, from a web server, shows every part. `?theme=dark` and `?heading=sans` set
-  its two switches. Look at it in Chromium, Firefox, and WebKit, in both themes, before a change is
-  handed over.
+  its two switches, and its button sets `data-io` for two seconds. Look at it in Chromium, Firefox,
+  and WebKit, in both themes, before a change is handed over.

@@ -195,4 +195,83 @@
   .muted {
     color: var(--muted);
   }
+
+  /* A wait: a ring that turns. */
+  .spinner,
+  .io-spinner {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    border: 2px solid var(--border);
+    border-top-color: var(--muted);
+    border-radius: 50%;
+    vertical-align: -0.15em;
+  }
+
+  .spinner {
+    animation: look-spin 0.8s linear infinite;
+  }
+
+  /* While a request runs, which `data-io` on the root marks, after a short wait: it fades in, goes
+     at once, and keeps its box, so nothing beside it moves. */
+  .io-spinner {
+    opacity: 0;
+  }
+
+  :root[data-io] .io-spinner {
+    opacity: 1;
+    transition: opacity 0.4s ease-in 0.1s;
+    animation: look-spin 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner,
+    :root[data-io] .io-spinner {
+      animation: none;
+    }
+  }
+
+  @keyframes look-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* The theme switch: its buttons in one frame, the pressed one filled. */
+  :where(look-theme-switch) {
+    display: inline-flex;
+    align-self: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  :where(look-theme-switch > button) {
+    padding: 0.4rem 0.55rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    line-height: 0;
+  }
+
+  :where(look-theme-switch > button + button) {
+    border-left: 1px solid var(--border);
+  }
+
+  :where(look-theme-switch > button:hover) {
+    color: var(--text);
+  }
+
+  :where(look-theme-switch > button[aria-pressed='true']) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  :where(look-theme-switch svg) {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
 }

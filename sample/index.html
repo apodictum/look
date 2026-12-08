@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Look: the sample page</title>
+    <script src="../js/theme-early.js" data-key="look-sample.theme"></script>
     <link rel="stylesheet" href="../css/tokens.css" />
     <link rel="stylesheet" href="../css/look.css" />
     <link rel="stylesheet" href="./sample.css" />
@@ -12,18 +13,64 @@
   <body>
     <main>
       <header>
-        <h1>Look</h1>
+        <h1>Look<span class="io-spinner" aria-hidden="true"></span></h1>
         <nav aria-label="Sections">
           <a href="#colors">Colors</a>
           <a href="#buttons">Buttons</a>
+          <a href="#waiting">Waiting</a>
           <a href="#form">Form</a>
           <a href="#tables">Tables</a>
         </nav>
-        <div class="row">
-          <button type="button" data-theme="system">System</button>
-          <button type="button" data-theme="light">Light</button>
-          <button type="button" data-theme="dark">Dark</button>
-        </div>
+        <look-theme-switch aria-label="Color theme">
+          <button type="button" data-value="auto" title="Auto" aria-label="Auto theme">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2 a10 10 0 0 1 0 20 Z" fill="currentColor" />
+            </svg>
+          </button>
+          <button type="button" data-value="light" title="Light" aria-label="Light theme">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <button type="button" data-value="dark" title="Dark" aria-label="Dark theme">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </look-theme-switch>
         <div class="row">
           <button type="button" data-heading="serif">Serif headings</button>
           <button type="button" data-heading="sans">Sans headings</button>
@@ -61,6 +108,15 @@
           <button type="button" disabled>A disabled button</button>
           <button type="button" class="danger">Delete</button>
           <a class="button" href="#buttons">A link drawn as a button</a>
+        </div>
+      </section>
+
+      <section id="waiting" class="panel">
+        <h2>Waiting</h2>
+        <div class="row">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>A part that is still loading</span>
+          <button type="button" data-io-for="2000">Run a request for two seconds</button>
         </div>
       </section>
 

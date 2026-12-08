@@ -54,3 +54,7 @@ nav,
 .passed {
   color: var(--ok);
 }
+
+h1 > .io-spinner {
+  margin-left: var(--space-3);
+}

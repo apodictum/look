@@ -9,9 +9,10 @@ Every significant change starts as a conversation. Before you write code, open a
 propose, and wait for a maintainer to approve it explicitly. A pull request for a significant change
 that wasn't discussed and approved first isn't merged, and may be closed without review.
 
-A significant change is anything beyond a small fix: a token, a class, a styled element, a changed
-color or size, a dependency, or a change to the tests or CI. Small fixes can go straight to a pull
-request: a typo, a broken link, or a bug fix of a few lines.
+A significant change is anything beyond a small fix: a token, a class, a styled element, a
+component, a script, a template, a changed color or size, a dependency, or a change to the tests or
+CI. Small fixes can go straight to a pull request: a typo, a broken link, or a bug fix of a few
+lines.
 
 ### What a change has to fit
 
@@ -32,7 +33,7 @@ npm install
 
 1. Make your changes.
 2. Format: `npm run lint:fix`
-3. Test: `npm test`
+3. Test: `npm test`, and `npm run test:browser:all` for a script
 4. Look at `sample/index.html` from a web server, in the light and dark themes.
 
 ## License
